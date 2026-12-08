@@ -1,0 +1,22 @@
+@model IEnumerable<Curso>
+@{ ViewData["Title"] = "Cursos"; }
+<h1>Cursos</h1>
+<p><a class="btn btn-primary" asp-action="Create">Novo curso</a></p>
+<table class="table">
+    <thead><tr><th>Nome</th><th>Carga Horária</th><th>Departamento</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(m => item.Nome)</td>
+            <td>@Html.DisplayFor(m => item.CargaHoraria)</td>
+            <td>@Html.DisplayFor(m => item.Departamento!.Nome)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Detalhes</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Excluir</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

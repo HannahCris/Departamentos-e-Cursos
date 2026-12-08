@@ -1,0 +1,12 @@
+@model Curso
+@{ ViewData["Title"] = "Detalhes do curso"; }
+<h1>@Model.Nome</h1>
+<dl class="row">
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.CargaHoraria)</dt>
+    <dd class="col-sm-10">@Html.DisplayFor(m => m.CargaHoraria)</dd>
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.DepartamentoId)</dt>
+    <dd class="col-sm-10">@Model.Departamento?.Nome</dd>
+    <dt class="col-sm-2">Instituição</dt>
+    <dd class="col-sm-10">@Model.Departamento?.Instituicao?.Nome</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id">Editar</a> | <a asp-action="Index">Voltar</a>

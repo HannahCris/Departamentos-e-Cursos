@@ -1,0 +1,9 @@
+@model Departamento
+@{ ViewData["Title"] = "Editar departamento"; }
+<h1>Editar departamento</h1>
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Form" />
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a class="btn btn-link" asp-action="Index">Voltar</a>
+</form>

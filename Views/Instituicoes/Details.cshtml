@@ -1,0 +1,15 @@
+@model Instituicao
+@{ ViewData["Title"] = "Detalhes da instituição"; }
+<h1>@Model.Nome</h1>
+<dl class="row">
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.Endereco)</dt>
+    <dd class="col-sm-10">@Html.DisplayFor(m => m.Endereco)</dd>
+</dl>
+<h4>Departamentos</h4>
+<ul>
+@foreach (var d in Model.Departamentos ?? new List<Departamento>())
+{
+    <li><a asp-controller="Departamentos" asp-action="Details" asp-route-id="@d.Id">@d.Nome</a></li>
+}
+</ul>
+<a asp-action="Edit" asp-route-id="@Model.Id">Editar</a> | <a asp-action="Index">Voltar</a>

@@ -1,0 +1,8 @@
+@model Instituicao
+@{ ViewData["Title"] = "Nova instituição"; }
+<h1>Nova instituição</h1>
+<form asp-action="Create">
+    <partial name="_Form" />
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a class="btn btn-link" asp-action="Index">Voltar</a>
+</form>
